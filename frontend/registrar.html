@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Objetos - Objetos Perdidos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Objetos Perdidos</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active fw-semibold" href="registrar.html">Registrar</a>
+                <a class="nav-link" href="reclamos.html">Reclamos</a>
+                <a class="nav-link" href="reportes.html">Reportes</a>
+                <a class="nav-link text-warning" href="index.html">Salir</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container pb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark mb-0">Registro de Objetos</h2>
+            <button class="btn btn-outline-primary btn-sm" onclick="cargarObjetos()">Actualizar lista</button>
+        </div>
+
+        <div id="alertaObjetos" class="alert d-none" role="alert"></div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white fw-bold" id="tituloFormulario">
+                        Nuevo Objeto
+                    </div>
+                    <div class="card-body">
+                        <form id="formObjeto">
+                            <input type="hidden" id="id_objeto">
+
+                            <div class="mb-3">
+                                <label for="titulo" class="form-label fw-semibold">Título</label>
+                                <input type="text" class="form-control" id="titulo" maxlength="100" placeholder="Ej: Mochila negra" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label fw-semibold">Descripción</label>
+                                <textarea class="form-control" id="descripcion" rows="3" placeholder="Detalles del objeto..." required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_categoria" class="form-label fw-semibold">Categoría</label>
+                                <select class="form-select" id="id_categoria" required>
+                                    <option value="">Selecciona una categoría...</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="tipo_reporte" class="form-label fw-semibold">Tipo de reporte</label>
+                                <select class="form-select" id="tipo_reporte" required>
+                                    <option value="extraviado">Extraviado</option>
+                                    <option value="encontrado">Encontrado</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="fecha" class="form-label fw-semibold">Fecha</label>
+                                <input type="date" class="form-control" id="fecha" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="lugar" class="form-label fw-semibold">Lugar</label>
+                                <input type="text" class="form-control" id="lugar" maxlength="100" placeholder="Ej: Biblioteca" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 fw-semibold" id="btnGuardar">
+                                Registrar Objeto
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="btnCancelar" onclick="cancelarEdicion()">
+                                Cancelar edición
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                        <span>Mis Objetos Registrados</span>
+                        <span class="badge bg-secondary" id="contadorObjetos">0 objetos</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Título</th>
+                                        <th>Categoría</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha</th>
+                                        <th>Lugar</th>
+                                        <th>Estado</th>
+                                        <th class="text-end">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaObjetos">
+                                    <tr><td colspan="7" class="text-center text-muted py-3">Cargando objetos...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/registrar.js"></script>
+</body>
+</html>
