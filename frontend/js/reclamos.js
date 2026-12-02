@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     cargarObjetosDisponibles();
     cargarReclamos();
 
-    //Capturar el envío del formulario POST
     const formReclamo = document.getElementById('formReclamo');
     formReclamo.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -31,21 +30,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     justificacion: justificacion
                 })
             });
-
             const data = await respuesta.json();
             if (!respuesta.ok) throw new Error(data.error || 'Error al registrar el reclamo');
 
             mostrarAlerta('Solicitud de reclamo enviada correctamente.', 'success');
             formReclamo.reset();
             document.getElementById('id_usuario_reclamante').value = '1';
-            cargarReclamos(); // Actualiza la tabla en tiempo real
+            cargarReclamos(); 
         } catch (error) {
             mostrarAlerta(`Error al enviar: ${error.message}`, 'danger');
         }
     });
 });
 
-// Cargar objetos en el desplegable
 async function cargarObjetosDisponibles() {
     try {
         const res = await fetch(`${API_OBJETOS}/`);
@@ -65,11 +62,9 @@ async function cargarObjetosDisponibles() {
     }
 }
 
-//Consumir endpoint GET
 async function cargarReclamos() {
     const tbody = document.getElementById('tablaReclamos');
     const contador = document.getElementById('contadorReclamos');
-
     try {
         const respuesta = await fetch(`${API_RECLAMOS}/`);
         if (!respuesta.ok) throw new Error('No se pudo obtener la lista de reclamos');
@@ -110,7 +105,6 @@ async function cargarReclamos() {
     }
 }
 
-//Enlazar botones de aprobar y Rechazar
 async function gestionarReclamo(idReclamo, nuevoEstado) {
     try {
         const respuesta = await fetch(`${API_RECLAMOS}/${idReclamo}`, {
@@ -123,7 +117,7 @@ async function gestionarReclamo(idReclamo, nuevoEstado) {
         if (!respuesta.ok) throw new Error(data.error || 'No se pudo actualizar el estado');
 
         mostrarAlerta(`Solicitud #${idReclamo} marcada como ${nuevoEstado}.`, 'info');
-        cargarReclamos(); // Refresca la tabla en tiempo real
+        cargarReclamos();
     } catch (error) {
         mostrarAlerta(`Error al actualizar: ${error.message}`, 'danger');
     }
