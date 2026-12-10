@@ -18,7 +18,6 @@ app.register_blueprint(objetos_bp, url_prefix='/api/objetos')
 app.register_blueprint(reportes_bp, url_prefix='/api/reportes')
 app.register_blueprint(reclamos_bp, url_prefix='/api/reclamos')
 app.register_blueprint(catalogo_bp, url_prefix='/api/objetos')
-app.register_blueprint(reclamos_bp, url_prefix='/api/reclamos')
 
 @app.route('/api/test-db', methods=['GET'])
 def test_db():
