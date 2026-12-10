@@ -137,7 +137,7 @@ def mis_objetos():
 
 @objetos_bp.route('/categorias',methods=['GET'])
 def listar_categorias():
-    conexion=db.get_db_connection()
+    conexion = get_db_connection()
     cursor=conexion.cursor(dictionary=True)
     try:
         cursor.execute("SELECT id, nombre FROM categorias ORDER BY nombre")
