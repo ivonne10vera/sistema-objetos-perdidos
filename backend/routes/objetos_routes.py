@@ -1,4 +1,5 @@
 import mysql.connector
+import db
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from db import get_db_connection
@@ -137,7 +138,7 @@ def mis_objetos():
 
 @objetos_bp.route('/categorias',methods=['GET'])
 def listar_categorias():
-    conexion = get_db_connection()
+    conexion=db.get_db_connection()
     cursor=conexion.cursor(dictionary=True)
     try:
         cursor.execute("SELECT id, nombre FROM categorias ORDER BY nombre")
