@@ -136,7 +136,6 @@ def mis_objetos():
         conexion.close()
 
 @objetos_bp.route('/categorias',methods=['GET'])
-@jwt_required()
 def listar_categorias():
     conexion=db.get_db_connection()
     cursor=conexion.cursor(dictionary=True)

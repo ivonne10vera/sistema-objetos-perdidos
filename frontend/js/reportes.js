@@ -7,7 +7,7 @@ async function cargarReportes() {
     const alerta = document.getElementById('alertaError');
     alerta.classList.add('d-none');
     try {
-        const respuesta = await fetch('http://localhost:5000/api/reportes/');
+        const respuesta = await fetch('http://127.0.0.1:5000/api/reportes/');
         if (!respuesta.ok) throw new Error('Error al obtener datos del servidor');
 
         const datos = await respuesta.json();

@@ -6,6 +6,7 @@ from db import get_db_connection
 from routes.auth_routes import auth_bp
 from routes.objetos_routes import objetos_bp
 from routes.reportes_routes import reportes_bp
+from routes.reclamos_routes import reclamos_bp
 
 app = Flask(__name__)
 CORS(app)
@@ -15,6 +16,7 @@ jwt = JWTManager(app)
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
 app.register_blueprint(objetos_bp, url_prefix='/api/objetos')
 app.register_blueprint(reportes_bp, url_prefix='/api/reportes')
+app.register_blueprint(reclamos_bp, url_prefix='/api/reclamos')
 app.register_blueprint(catalogo_bp, url_prefix='/api/objetos')
 
 @app.route('/api/test-db', methods=['GET'])
