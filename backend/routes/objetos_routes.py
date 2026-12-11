@@ -1,7 +1,7 @@
 import mysql.connector
 import db
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import get_jwt, get_jwt_identity, jwt_required
 from db import get_db_connection
 
 objetos_bp =Blueprint('objetos',__name__)
@@ -25,13 +25,14 @@ def crear_objeto():
     if datos['tipo_reporte'] not in TIPOS:
         return jsonify({"mensaje":"tipo_reporte debe ser 'extraviado' o 'encontrado'"}),400
     id_usuario=get_jwt_identity()
+    estado = 'encontrado' if datos['tipo_reporte'] == 'encontrado' else 'reportado'
     conexion=db.get_db_connection()
     cursor =conexion.cursor()
     try:
-        sql=("INSERT INTO objetos (titulo,descripcion,tipo_reporte,fecha,lugar,id_categoria,id_usuario)"
-               "VALUES (%s,%s,%s,%s,%s,%s,%s)")
+        sql=("INSERT INTO objetos (titulo,descripcion,tipo_reporte,fecha,lugar,estado,id_categoria,id_usuario)"
+               "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)")
         valores=(datos['titulo'], datos['descripcion'], datos['tipo_reporte'],
-                   datos['fecha'], datos['lugar'],datos['id_categoria'],id_usuario)
+                   datos['fecha'], datos['lugar'], estado, datos['id_categoria'],id_usuario)
         cursor.execute(sql, valores)
         conexion.commit()
         return jsonify({"mensaje":"Objeto registrado", "id": cursor.lastrowid}),201
@@ -47,6 +48,43 @@ def crear_objeto():
     finally:        
         cursor.close()
         conexion.close()
+
+@objetos_bp.route('/<int:id>/estado', methods=['PUT'])
+@jwt_required()
+def entregar_objeto(id):
+    if get_jwt().get('rol') != 'administrador':
+        return jsonify({"mensaje": "Solo un administrador puede actualizar este estado"}), 403
+
+    datos = request.get_json(silent=True)
+    if not isinstance(datos, dict) or datos.get('estado') != 'entregado':
+        return jsonify({"mensaje": "El estado permitido para esta acción es 'entregado'"}), 400
+
+    conexion = None
+    cursor = None
+    try:
+        conexion = db.get_db_connection()
+        cursor = conexion.cursor(dictionary=True)
+        cursor.execute("SELECT estado FROM objetos WHERE id = %s FOR UPDATE", (id,))
+        objeto = cursor.fetchone()
+        if objeto is None:
+            conexion.rollback()
+            return jsonify({"mensaje": "Objeto no encontrado"}), 404
+        if objeto['estado'] != 'reclamado':
+            conexion.rollback()
+            return jsonify({"mensaje": "Solo se puede entregar un objeto reclamado"}), 409
+
+        cursor.execute("UPDATE objetos SET estado = 'entregado' WHERE id = %s", (id,))
+        conexion.commit()
+        return jsonify({"mensaje": "Objeto marcado como entregado"}), 200
+    except mysql.connector.Error as e:
+        if conexion:
+            conexion.rollback()
+        return jsonify({"mensaje": "Error en la base de datos", "error": str(e)}), 500
+    finally:
+        if cursor:
+            cursor.close()
+        if conexion:
+            conexion.close()
 
 @objetos_bp.route('/<int:id>', methods=['PUT'])
 @jwt_required()

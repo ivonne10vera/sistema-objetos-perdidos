@@ -61,19 +61,42 @@
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr>
+                                        <th>ID</th>
                                         <th>Objeto</th>
                                         <th>Lugar</th>
                                         <th>Fecha</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tablaReclamables">
-                                    <tr><td colspan="3" class="text-center text-muted">Cargando...</td></tr>
+                                    <tr><td colspan="4" class="text-center text-muted">Cargando...</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
             </div>
+            <section id="panelAdmin" class="col-12 card shadow-sm border-0 mt-4 d-none">
+                <div class="card-header bg-dark text-white fw-bold">Revisión administrativa de reclamos</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Solicitud</th>
+                                    <th>Objeto</th>
+                                    <th>Reclamante</th>
+                                    <th>Justificación</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaSolicitudes">
+                                <tr><td colspan="6" class="text-center text-muted">Cargando solicitudes...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
     <script src="js/api.js"></script>
