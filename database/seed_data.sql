@@ -38,3 +38,8 @@ CREATE TABLE solicitudes_reclamo (
     FOREIGN KEY (id_objeto) REFERENCES objetos(id),
     FOREIGN KEY (id_usuario_reclamante) REFERENCES usuarios(id)
 );
+INSERT INTO categorias (nombre) VALUES
+('Electrónica'), ('Ropa'), ('Libros'), ('Documentos'), ('Otros');
+UPDATE objetos
+SET estado = 'encontrado'
+WHERE tipo_reporte = 'encontrado' AND estado = 'reportado';
